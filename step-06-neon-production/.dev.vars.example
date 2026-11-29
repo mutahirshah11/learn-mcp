@@ -1,0 +1,9 @@
+# Copy this file to .dev.vars for local development. Never commit .dev.vars.
+BETTER_AUTH_SECRET=replace-with-32-byte-random-secret
+
+# Owner connection string (used ONLY by `npm run db:migrate` and `npm run db:seed`)
+DATABASE_URL=postgresql://neondb_owner:password@ep-dev.region.aws.neon.tech/neondb?sslmode=require
+
+# Least-privilege connector role connection string (no DDL, no TRUNCATE, NOBYPASSRLS)
+# Used by the Worker when HYPERDRIVE binding is not configured locally.
+CONNECTOR_DATABASE_URL=postgresql://stockroom_connector:password@ep-dev.region.aws.neon.tech/neondb?sslmode=require

@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-06",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-29",
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "learn-mcp-step-06-auth",
+      "database_id": "530f2b4d-370d-4373-8873-f22edefb8f95",
+      "migrations_dir": "migrations"
+    }
+  ]
+  // After creating your Neon step-06 branch and least-privilege connector role, run:
+  //   npx wrangler hyperdrive create stockroom-step-06 --connection-string="<CONNECTOR_URL>" --caching-disabled=true
+  // Then uncomment and paste the returned id below:
+  // ,
+  // "hyperdrive": [
+  //   {
+  //     "binding": "HYPERDRIVE",
+  //     "id": "<YOUR_HYPERDRIVE_CONFIG_ID>",
+  //     "localConnectionString": "postgresql://stockroom_connector:password@ep-dev.region.aws.neon.tech/neondb?sslmode=require"
+  //   }
+  // ]
+}
