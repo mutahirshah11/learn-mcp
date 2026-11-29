@@ -1,0 +1,331 @@
+import { z } from "zod";
+import { env } from "cloudflare:workers";
+import { McpServer } from "@modelcontextprotocol/server";
+import { createMcpHandler } from "agents/mcp/server";
+import {
+  isAdminRole,
+  requireAuthContext,
+  runWithAuthContext,
+} from "./auth-context.js";
+import {
+  createAuth,
+  ensurePersonalOrganization,
+  getBaseUrl,
+  getResourceUrl,
+  handleWellKnownDiscovery,
+  listCompanyMembers,
+  requireMcpAuth,
+  resolveAuthContextFromClaims,
+} from "./auth.js";
+import { createNeonQuery } from "./db.js";
+import { renderConsentPage, renderLoginPage } from "./pages.js";
+import {
+  BUSINESS_QUESTIONS,
+  DESIGN_COMPARISONS,
+  answerBusinessQuestion,
+  compareDesigns,
+  describeSchema,
+} from "./sales.js";
+
+function createServer(): McpServer {
+  const server = new McpServer({
+    name: "learn-mcp-step-05",
+    version: "0.1.0",
+  });
+
+  // --- Read-only Neon Sales Tools (fixed parameterized SQL, tenant-scoped) ---
+
+  server.registerTool(
+    "describe_schema",
+    {
+      title: "Describe Sales Schema",
+      description:
+        "Inspect the normalized 3NF Stockroom sales database schema in Neon Postgres (customers, categories, products, orders, order_items), including columns, types, primary keys, foreign keys, and constraints. Use this when the user asks how the database is structured or why tables are designed this way.",
+      inputSchema: {},
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
+    },
+    async () => {
+      const authCtx = requireAuthContext();
+      const query = createNeonQuery(env);
+      const schema = await describeSchema(query);
+
+      return {
+        content: [
+          {
+            type: "text" as const,
+            text: `Stockroom sales schema for ${authCtx.orgName}: ${schema.tables.join(", ")} (${schema.columns.length} columns, ${schema.constraints.length} constraints). ${schema.normalForm}.`,
+          },
+        ],
+        structuredContent: {
+          company: authCtx.orgName,
+          ...schema,
+        },
+      };
+    },
+  );
+
+  server.registerTool(
+    "answer_business_question",
+    {
+      title: "Answer Sales Business Question",
+      description:
+        "Run one of ten fixed, parameterized read-only SQL analytics queries against your company's normalized 3NF sales data in Neon Postgres. Use this whenever the user asks about monthly revenue, top products, best customers, category revenue, order statuses, average order value, customer frequency, low-performing products, recent orders, or price change impact. Never write raw SQL; pick the matching named question.",
+      inputSchema: {
+        question: z
+          .enum(BUSINESS_QUESTIONS)
+          .describe(
+            "Named business question to run: monthly_revenue, top_products, best_customers, revenue_by_category, orders_by_status, average_order_value, customer_order_counts, low_performing_products, recent_orders, or price_change_impact.",
+          ),
+      },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
+    },
+    async ({ question }) => {
+      const authCtx = requireAuthContext();
+      const query = createNeonQuery(env);
+      const result = await answerBusinessQuestion(query, authCtx.orgId, question);
+
+      return {
+        content: [
+          {
+            type: "text" as const,
+            text: `${result.title} for ${authCtx.orgName}: returned ${result.rowCount} row(s).`,
+          },
+        ],
+        structuredContent: {
+          company: authCtx.orgName,
+          ...result,
+        },
+      };
+    },
+  );
+
+  server.registerTool(
+    "compare_designs",
+    {
+      title: "Compare Flat Spreadsheet vs 3NF Design",
+      description:
+        "Run the same sales analysis against the unnormalized staging.flat_sales spreadsheet and the normalized 3NF tables, and explain the exact anomaly (update anomaly, repeating groups, aggregation drift, or historical price integrity). Use this when the user asks why normalization matters or why the old spreadsheet gave conflicting answers.",
+      inputSchema: {
+        comparison: z
+          .enum(DESIGN_COMPARISONS)
+          .describe(
+            "Which anomaly comparison to run: customer_cities (update anomaly), product_line_count (1NF repeating groups), revenue_comparison (aggregation), or price_history (copy on purpose).",
+          ),
+      },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
+    },
+    async ({ comparison }) => {
+      const authCtx = requireAuthContext();
+      const query = createNeonQuery(env);
+      const result = await compareDesigns(query, authCtx.orgId, comparison);
+
+      return {
+        content: [
+          {
+            type: "text" as const,
+            text: `${result.anomalyType}: ${result.explanation}`,
+          },
+        ],
+        structuredContent: {
+          company: authCtx.orgName,
+          ...result,
+        },
+      };
+    },
+  );
+
+  // --- Admin-only Company Tool (from Step 04) ---
+
+  server.registerTool(
+    "list_company_members",
+    {
+      title: "List Company Members",
+      description:
+        "Admin-only tool. List all staff members and their roles in your active Stockroom company. Requires the 'admin' or 'owner' role.",
+      inputSchema: {},
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
+    },
+    async () => {
+      const authCtx = requireAuthContext();
+      if (!isAdminRole(authCtx.role)) {
+        return {
+          isError: true,
+          content: [
+            {
+              type: "text" as const,
+              text: `403 Forbidden: Only company admins or owners can list company members. Your current role in ${authCtx.orgName} is "${authCtx.role}".`,
+            },
+          ],
+          structuredContent: {
+            status: 403,
+            error: "forbidden",
+            requiredRoles: ["admin", "owner"],
+            currentRole: authCtx.role,
+          },
+        };
+      }
+
+      const members = await listCompanyMembers(env.DB, authCtx.orgId);
+      const summary =
+        members.length === 0
+          ? `No members found in ${authCtx.orgName}.`
+          : `${authCtx.orgName} has ${members.length} member(s): ${members.map((m) => `${m.name} <${m.email}> (${m.role})`).join("; ")}.`;
+
+      return {
+        content: [{ type: "text" as const, text: summary }],
+        structuredContent: {
+          orgId: authCtx.orgId,
+          orgName: authCtx.orgName,
+          count: members.length,
+          members,
+        },
+      };
+    },
+  );
+
+  return server;
+}
+
+const mcpHandler = createMcpHandler(createServer, { route: "/mcp" });
+
+function withCorsHeaders(response: Response, request: Request): Response {
+  const origin = request.headers.get("Origin");
+  const headers = new Headers(response.headers);
+  headers.set("Access-Control-Allow-Origin", origin ?? "*");
+  headers.set("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
+  headers.set(
+    "Access-Control-Allow-Headers",
+    "Authorization, Content-Type, Accept, MCP-Protocol-Version, Mcp-Session-Id",
+  );
+  headers.set(
+    "Access-Control-Expose-Headers",
+    "WWW-Authenticate, Mcp-Session-Id",
+  );
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
+export default {
+  async fetch(
+    request: Request,
+    workerEnv: Env,
+    ctx: ExecutionContext,
+  ): Promise<Response> {
+    const url = new URL(request.url);
+    const baseUrl = getBaseUrl(request, workerEnv);
+
+    if (request.method === "OPTIONS") {
+      return withCorsHeaders(new Response(null, { status: 204 }), request);
+    }
+
+    if (url.pathname.startsWith("/.well-known/")) {
+      const discovery = await handleWellKnownDiscovery(
+        request,
+        workerEnv,
+        baseUrl,
+        ctx,
+      );
+      if (discovery) {
+        return withCorsHeaders(discovery, request);
+      }
+    }
+
+    if (url.pathname.startsWith("/api/auth/")) {
+      const auth = createAuth(workerEnv, baseUrl, ctx);
+      const res = await auth.handler(request);
+      return withCorsHeaders(res, request);
+    }
+
+    if (url.pathname === "/login" && request.method === "GET") {
+      return renderLoginPage(url);
+    }
+
+    if (url.pathname === "/consent" && request.method === "GET") {
+      const auth = createAuth(workerEnv, baseUrl, ctx);
+      const session = await auth.api.getSession({ headers: request.headers });
+      if (!session?.user) {
+        return Response.redirect(`${baseUrl}/login${url.search}`, 302);
+      }
+      const membership = await ensurePersonalOrganization(workerEnv.DB, {
+        id: session.user.id,
+        name: session.user.name,
+        email: session.user.email,
+      });
+      return renderConsentPage(url, {
+        userEmail: session.user.email,
+        orgName: membership.orgName,
+        role: membership.role,
+        clientId: url.searchParams.get("client_id") ?? "MCP Client",
+        scope: url.searchParams.get("scope") ?? "openid profile email",
+        consentCode: url.searchParams.get("consent_code") ?? "",
+      });
+    }
+
+    if (url.pathname === "/mcp" || url.pathname.startsWith("/mcp/")) {
+      const auth = createAuth(workerEnv, baseUrl, ctx);
+      const protectedHandler = requireMcpAuth(
+        auth,
+        async (authedRequest, claims) => {
+          const authCtx = await resolveAuthContextFromClaims(
+            workerEnv.DB,
+            claims,
+          );
+          if (!authCtx) {
+            return Response.json(
+              {
+                error: "forbidden",
+                error_description:
+                  "Your account is no longer a member of this company.",
+              },
+              { status: 403 },
+            );
+          }
+
+          return runWithAuthContext(authCtx, () =>
+            mcpHandler(authedRequest, workerEnv, ctx),
+          );
+        },
+        {
+          resource: getResourceUrl(baseUrl),
+        },
+      );
+
+      const res = await protectedHandler(request);
+      return withCorsHeaders(res, request);
+    }
+
+    if (url.pathname === "/" && request.method === "GET") {
+      return Response.json({
+        name: "learn-mcp-step-05",
+        status: "ok",
+        mcpEndpoint: "/mcp",
+        authMetadata: "/.well-known/oauth-protected-resource",
+      });
+    }
+
+    return new Response("Not Found", { status: 404 });
+  },
+} satisfies ExportedHandler<Env>;
