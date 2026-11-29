@@ -1,0 +1,5 @@
+# Copy this file to .dev.vars for local development. Never commit .dev.vars.
+# Generate a secret with: node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+BETTER_AUTH_SECRET=replace-with-32-byte-random-secret
+# Optional override; defaults to the incoming request origin when omitted.
+# BETTER_AUTH_URL=http://localhost:8787
