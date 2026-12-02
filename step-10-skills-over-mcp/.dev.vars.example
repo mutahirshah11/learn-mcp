@@ -1,0 +1,8 @@
+# Copy this file to .dev.vars for local development. Never commit .dev.vars.
+BETTER_AUTH_SECRET=replace-with-32-byte-random-secret
+# Shared-tier Neon owner URL (migrations only)
+DATABASE_URL=postgresql://neondb_owner:password@ep-shared.region.aws.neon.tech/neondb?sslmode=require
+# Enterprise-tier dedicated Neon owner URL (migrations only)
+ENTERPRISE_DATABASE_URL=postgresql://neondb_owner:password@ep-shared.region.aws.neon.tech/stockroom_enterprise?sslmode=require
+# Least-privilege connector URL (local dev fallback when Hyperdrive is not bound)
+CONNECTOR_DATABASE_URL=postgresql://stockroom_connector:password@ep-shared.region.aws.neon.tech/neondb?sslmode=require
