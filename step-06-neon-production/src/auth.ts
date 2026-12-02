@@ -18,27 +18,41 @@ const CIMD_FETCH_TIMEOUT_MS = 5000;
  * Enforces HTTPS public hosts via validateClientIdUrl, refuses redirects, and caps size/time.
  */
 const fetchClientMetadataResource: ClientMetadataResourceFetch = async (
-  url,
-  options,
+  input,
+  init,
 ) => {
-  const urlString = typeof url === "string" ? url : url.toString();
+  const webRequest = new Request(input, init);
+  const urlString = webRequest.url;
   const validationError = validateClientIdUrl(urlString);
   if (validationError) {
     throw new Error(`Rejected CIMD metadata URL: ${validationError}`);
+  }
+
+  const headers = new Headers(webRequest.headers);
+  if (!headers.has("Accept")) {
+    headers.set("Accept", "application/json");
+  }
+  if (!headers.has("User-Agent")) {
+    headers.set("User-Agent", "learn-mcp-oauth/1.0");
   }
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), CIMD_FETCH_TIMEOUT_MS);
   try {
     const response = await fetch(urlString, {
-      method: "GET",
-      redirect: "error",
-      headers: {
-        Accept: "application/json",
-        ...(options?.headers ?? {}),
-      },
+      method: webRequest.method === "HEAD" ? "HEAD" : "GET",
+      redirect: "manual",
+      headers,
       signal: controller.signal,
     });
+
+    if (response.status >= 300 && response.status < 400) {
+      return new Response(null, {
+        status: response.status,
+        statusText: response.statusText,
+        headers: response.headers,
+      });
+    }
 
     const text = await response.text();
     if (new TextEncoder().encode(text).byteLength > MAX_CIMD_BODY_BYTES) {
