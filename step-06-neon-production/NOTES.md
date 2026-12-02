@@ -38,5 +38,5 @@ Hyperdrive's query cache keys responses by SQL text and parameters — it does *
 
 ## Setup & Verification Notes
 
-- Create Neon `step-06` branch from `step-05`, apply `npm run db:migrate`, set password for `stockroom_connector`, and create Hyperdrive with `--caching-disabled=true`.
-- Screenshots (`claude.png`, `chatgpt.png`): *(To be added after wiring Hyperdrive and testing paging + order creation in Claude and ChatGPT)*
+- Neon branch `step-06` created from `step-05`, migration `0005_rls_and_roles.sql` applied, live RLS verified via `npm run db:verify-rls` (`PASS: Fail-closed` + `PASS: Cross-tenant read & write isolation`), and Hyperdrive `stockroom-step-06` (`614c0611152d46e2b6654163877ca1ee`, `--caching-disabled=true`) bound (`viaHyperdrive: true`).
+- Screenshots committed: `claude.png`, `claude-2.png`, `claude-3.png`, `chatgpt.png`, `chatgpt-2.png`, `chatgpt-3.png`, `chatgpt-4.png` (showing cursor pagination, monthly sales summary, and transactional order creation in Claude and ChatGPT).
