@@ -58,7 +58,7 @@ function createServer(): McpServer {
         content: [
           {
             type: "text" as const,
-            text: `Stockroom sales schema for ${authCtx.orgName}: ${schema.tables.join(", ")} (${schema.columns.length} columns, ${schema.constraints.length} constraints). ${schema.normalForm}.`,
+            text: `Stockroom sales schema for ${authCtx.orgName}: ${schema.tables.join(", ")} (${schema.columns.length} columns, ${schema.constraints.length} constraints). ${schema.normalForm}.\n\n${JSON.stringify(schema, null, 2)}`,
           },
         ],
         structuredContent: {
@@ -98,7 +98,7 @@ function createServer(): McpServer {
         content: [
           {
             type: "text" as const,
-            text: `${result.title} for ${authCtx.orgName}: returned ${result.rowCount} row(s).`,
+            text: `${result.title} for ${authCtx.orgName} (${result.rowCount} row(s)):\n${JSON.stringify(result.rows, null, 2)}`,
           },
         ],
         structuredContent: {
@@ -138,7 +138,7 @@ function createServer(): McpServer {
         content: [
           {
             type: "text" as const,
-            text: `${result.anomalyType}: ${result.explanation}`,
+            text: `${result.anomalyType}: ${result.explanation}\n\nFlat result:\n${JSON.stringify(result.flatResult, null, 2)}\n\nNormalized result:\n${JSON.stringify(result.normalizedResult, null, 2)}`,
           },
         ],
         structuredContent: {

@@ -117,7 +117,12 @@ function createServer(): McpServer {
             : `Returned ${page.orders.length} order(s) for ${authCtx.orgName}${page.hasMore ? " (more pages available via nextCursor)" : " (end of list)"}.`;
 
         return {
-          content: [{ type: "text" as const, text: summary }],
+          content: [
+            {
+              type: "text" as const,
+              text: `${summary}\n${JSON.stringify({ hasMore: page.hasMore, nextCursor: page.nextCursor, orders: page.orders }, null, 2)}`,
+            },
+          ],
           structuredContent: {
             company: authCtx.orgName,
             count: page.orders.length,
@@ -185,7 +190,7 @@ function createServer(): McpServer {
         content: [
           {
             type: "text" as const,
-            text: `Sales summary by ${summary.groupBy} for ${authCtx.orgName}: ${summary.rowCount} group(s).`,
+            text: `Sales summary by ${summary.groupBy} for ${authCtx.orgName} (${summary.rowCount} group(s)):\n${JSON.stringify(summary.rows, null, 2)}`,
           },
         ],
         structuredContent: {
@@ -249,7 +254,7 @@ function createServer(): McpServer {
           content: [
             {
               type: "text" as const,
-              text: `Created order ${created.orderId} for ${created.customerName} (${created.lineCount} item(s), total $${created.orderTotal.toFixed(2)}).`,
+              text: `Created order ${created.orderId} for ${created.customerName} (${created.lineCount} item(s), total $${created.orderTotal.toFixed(2)}).\n${JSON.stringify(created, null, 2)}`,
             },
           ],
           structuredContent: {
@@ -302,7 +307,7 @@ function createServer(): McpServer {
         content: [
           {
             type: "text" as const,
-            text: `Stockroom 3NF schema (forced RLS) for ${authCtx.orgName}: ${schema.tables.join(", ")}.`,
+            text: `Stockroom 3NF schema (forced RLS) for ${authCtx.orgName}: ${schema.tables.join(", ")}.\n${JSON.stringify(schema, null, 2)}`,
           },
         ],
         structuredContent: { company: authCtx.orgName, ...schema },
@@ -335,7 +340,7 @@ function createServer(): McpServer {
         content: [
           {
             type: "text" as const,
-            text: `${result.title} for ${authCtx.orgName}: returned ${result.rowCount} row(s).`,
+            text: `${result.title} for ${authCtx.orgName} (${result.rowCount} row(s)):\n${JSON.stringify(result.rows, null, 2)}`,
           },
         ],
         structuredContent: { company: authCtx.orgName, ...result },
@@ -368,7 +373,7 @@ function createServer(): McpServer {
         content: [
           {
             type: "text" as const,
-            text: `${result.anomalyType}: ${result.explanation}`,
+            text: `${result.anomalyType}: ${result.explanation}\n\nFlat:\n${JSON.stringify(result.flatResult, null, 2)}\n\nNormalized:\n${JSON.stringify(result.normalizedResult, null, 2)}`,
           },
         ],
         structuredContent: { company: authCtx.orgName, ...result },
