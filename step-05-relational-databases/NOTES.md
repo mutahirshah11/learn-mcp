@@ -89,4 +89,4 @@ erDiagram
 
 - Apply Neon migrations on branch `step-05`: `npm run db:migrate`
 - Copy demo data into your signed-in company: `npm run db:seed -- <your-org-id>`
-- Screenshots (`claude.png`, `chatgpt.png`): *(To be added after connecting Neon `DATABASE_URL` and testing in Claude and ChatGPT)*
+- Screenshots committed: `claude.png`, `claude-2.png`, `chatgpt.png`, `chatgpt-2.png`, `chatgpt-3.png`, `chatgpt-4.png` (verified live in Claude and ChatGPT against Neon branch `step-05`)
