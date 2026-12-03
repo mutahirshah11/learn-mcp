@@ -1,0 +1,50 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-11",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-03",
+  "observability": {
+    "enabled": true
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "learn-mcp-step-11-auth",
+      "database_id": "21ee2374-52a0-4352-aab7-ad16ea7a5173",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "SETTINGS_KV",
+      "id": "e05e74de2c6640b49541feede056fefc"
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "c52cb4ca322a4f67ac2d3fc6a72c00b2"
+    },
+    {
+      "binding": "HYPERDRIVE_ENTERPRISE",
+      "id": "a210dba4776f4fd6bd3bb3bcc506e0ea"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "USER_STATE",
+        "class_name": "UserState"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["UserState"]
+    }
+  ]
+}
