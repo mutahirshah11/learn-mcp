@@ -1,0 +1,57 @@
+{
+  "org_demo": [
+    {
+      "documentId": "discounts-policy",
+      "title": "Sales Discount Rules (Shared Distributor)",
+      "rules": [
+        "Rule 1: Sales reps may approve up to a 10% maximum discount on standard bulk orders without manager sign-off.",
+        "Rule 2: New customers qualify for a 5% introductory welcome discount on their first purchase order.",
+        "Rule 3: Any discount above 10% requires written approval from the Regional Sales Director before invoicing."
+      ]
+    },
+    {
+      "documentId": "returns-policy",
+      "title": "Returns and Damaged Goods Policy",
+      "rules": [
+        "Rule 1: Unopened cartons may be returned within 14 days of delivery for a full credit note.",
+        "Rule 2: Opened or partially consumed food and cooking oil containers are non-returnable unless defective or spoiled upon arrival.",
+        "Rule 3: Damaged shipments must be reported with photos within 48 hours of delivery to qualify for replacement."
+      ]
+    },
+    {
+      "documentId": "credit-terms",
+      "title": "Credit Terms and Payment Policy",
+      "rules": [
+        "Rule 1: Approved distributors receive Net 30 payment terms up to a 500,000 PKR credit limit.",
+        "Rule 2: Invoices overdue by more than 15 days incur a 2% monthly late payment fee and pause new shipments."
+      ]
+    }
+  ],
+  "org_enterprise_demo": [
+    {
+      "documentId": "discounts-policy",
+      "title": "Enterprise Discount Rules (Retail Corp)",
+      "rules": [
+        "Rule 1: Account executives may approve up to a 20% maximum volume discount for enterprise retail chains without director approval.",
+        "Rule 2: First-time enterprise accounts receive a 12% onboarding discount on initial warehouse stocking orders.",
+        "Rule 3: Discounts exceeding 20% require VP of Commercial Operations sign-off."
+      ]
+    },
+    {
+      "documentId": "returns-policy",
+      "title": "Enterprise Returns Policy",
+      "rules": [
+        "Rule 1: Unopened pallets may be returned within 30 days of warehouse receipt with zero restocking fee.",
+        "Rule 2: Opened retail cases cannot be returned unless recalled or damaged in transit."
+      ]
+    },
+    {
+      "documentId": "credit-terms",
+      "title": "Enterprise Credit Terms",
+      "rules": [
+        "Rule 1: Enterprise retail chains receive Net 60 payment terms with a 5,000,000 PKR credit facility.",
+        "Rule 2: Early settlement within 10 days earns an additional 2% prompt payment rebate."
+      ]
+    }
+  ]
+}
