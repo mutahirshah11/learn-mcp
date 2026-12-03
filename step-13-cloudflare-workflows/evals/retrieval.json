@@ -1,0 +1,74 @@
+[
+  {
+    "id": "a1",
+    "orgId": "org_demo",
+    "question": "What is the maximum discount a sales rep can approve without manager sign-off?",
+    "expected": { "documentId": "discounts-policy", "line": 1 }
+  },
+  {
+    "id": "a2",
+    "orgId": "org_demo",
+    "question": "Can a new customer get an introductory welcome discount on their first purchase order?",
+    "expected": { "documentId": "discounts-policy", "line": 2 }
+  },
+  {
+    "id": "a3",
+    "orgId": "org_demo",
+    "question": "What is the returns policy for opened cooking oil containers?",
+    "expected": { "documentId": "returns-policy", "line": 2 }
+  },
+  {
+    "id": "a4",
+    "orgId": "org_demo",
+    "question": "How quickly must damaged shipments be reported with photos for replacement?",
+    "expected": { "documentId": "returns-policy", "line": 3 }
+  },
+  {
+    "id": "a5",
+    "orgId": "org_demo",
+    "question": "What are the Net 30 payment terms and credit limit for approved distributors?",
+    "expected": { "documentId": "credit-terms", "line": 1 }
+  },
+  {
+    "id": "a6",
+    "orgId": "org_demo",
+    "question": "What is the company parental leave and vacation policy for warehouse staff?",
+    "expected": "abstain"
+  },
+  {
+    "id": "b1",
+    "orgId": "org_enterprise_demo",
+    "question": "What maximum volume discount can enterprise account executives approve without director approval?",
+    "expected": { "documentId": "discounts-policy", "line": 1 }
+  },
+  {
+    "id": "b2",
+    "orgId": "org_enterprise_demo",
+    "question": "What onboarding discount do first-time enterprise accounts receive on initial stocking orders?",
+    "expected": { "documentId": "discounts-policy", "line": 2 }
+  },
+  {
+    "id": "b3",
+    "orgId": "org_enterprise_demo",
+    "question": "Within how many days can unopened pallets be returned with zero restocking fee?",
+    "expected": { "documentId": "returns-policy", "line": 1 }
+  },
+  {
+    "id": "b4",
+    "orgId": "org_enterprise_demo",
+    "question": "What Net 60 payment terms and credit facility apply to enterprise retail chains?",
+    "expected": { "documentId": "credit-terms", "line": 1 }
+  },
+  {
+    "id": "b5",
+    "orgId": "org_enterprise_demo",
+    "question": "Is there a prompt payment rebate for early settlement within 10 days?",
+    "expected": { "documentId": "credit-terms", "line": 2 }
+  },
+  {
+    "id": "b6",
+    "orgId": "org_enterprise_demo",
+    "question": "How do employees submit dental insurance reimbursement claims?",
+    "expected": "abstain"
+  }
+]

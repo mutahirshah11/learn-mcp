@@ -1,0 +1,55 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-13",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-03",
+  "observability": {
+    "enabled": true
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "learn-mcp-step-13-auth",
+      "database_id": "08027c9e-5aca-4c92-ac27-bc81acbbba61",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "SETTINGS_KV",
+      "id": "7a4a4be823054fb69814aff8a57202bd"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "USER_STATE",
+        "class_name": "UserState"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["UserState"]
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "queue": "order-imports",
+        "binding": "ORDER_IMPORTS_QUEUE"
+      }
+    ]
+  },
+  "workflows": [
+    {
+      "name": "generate-sales-report-step-13",
+      "binding": "GENERATE_SALES_REPORT",
+      "class_name": "GenerateSalesReportWorkflow"
+    }
+  ]
+}
