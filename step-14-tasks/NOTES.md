@@ -20,3 +20,8 @@ https://learn-mcp-step-14.mutahirhps.workers.dev/mcp
   - `tasks/update` — handles `input_required` elicitation confirmations for large reports (> 366 days). Verifies caller is the exact same `(orgId, userId)` who started the task AND re-verifies live D1 membership (Authority at run time). If the starter was removed while waiting, cancels the task and terminates the Workflow instead of continuing.
   - `tasks/cancel` — verifies company ownership, terminates the Cloudflare Workflow instance, and marks the task `cancelled`.
 - **Tenant Isolation:** Any `tasks/get`, `tasks/update`, or `tasks/cancel` call referencing another company's `taskId` is refused with `-32602` (`Task not found`).
+
+## Reflection
+- **What I learned:** Mapping an MCP Task handle directly to a Cloudflare Workflow instance lets the server return immediately, stream progress into a portable `TaskStatus` React widget, and pause multi-year reports in `input_required` while keeping Step 13 fallback tools working across both Claude and ChatGPT.
+- **What was hard & how I got past it:** Hitting both the 10-database D1 free limit and 10-branch Neon free limit meant sharing `learn-mcp-step-13-auth` and Neon branch `step-13` cleanly (zero schema changes needed), while verifying `tasks/update` runtime membership checks in automated Vitest tests since client-side `tasks/update` UI is still rolling out.
+- **What I will learn next on my own:** How the MCP Events extension (Step 15) pushes server-side state changes to subscribed clients without polling.
