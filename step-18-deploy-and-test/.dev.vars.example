@@ -1,0 +1,12 @@
+# Copy this file to .dev.vars for local development. Never commit .dev.vars.
+BETTER_AUTH_SECRET=replace-with-32-byte-random-secret
+CONFIRMATION_SECRET=replace-with-32-byte-hmac-secret
+DATABASE_URL=postgresql://neondb_owner:password@ep-shared.region.aws.neon.tech/neondb?sslmode=require
+ENTERPRISE_DATABASE_URL=postgresql://neondb_owner:password@ep-shared.region.aws.neon.tech/stockroom_enterprise?sslmode=require
+CONNECTOR_DATABASE_URL=postgresql://stockroom_connector:password@ep-shared.region.aws.neon.tech/neondb?sslmode=require
+
+# Optional: for running `npm run evals` (supports either OpenAI or Anthropic)
+OPENAI_API_KEY=
+ANTHROPIC_API_KEY=
+STAGING_MCP_URL=https://learn-mcp-step-17.mutahirhps.workers.dev/mcp
+STAGING_BEARER_TOKEN=
