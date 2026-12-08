@@ -1,0 +1,22 @@
+[
+  { "id": 1, "intent": "Executive KPI snapshot", "prompt": "How did we do in 2026? Show me our executive KPIs and next-month forecast.", "expectedTool": "get_dashboard_overview", "expectedWidget": "ui://stockroom/kpi-dashboard.html" },
+  { "id": 2, "intent": "Q4 forecast", "prompt": "Give me our Q4 2026 sales dashboard with average order value and forecast.", "expectedTool": "get_dashboard_overview", "expectedWidget": "ui://stockroom/kpi-dashboard.html" },
+  { "id": 3, "intent": "Operations pulse", "prompt": "Show me our live sales KPIs, pending orders, and active draft/event counts.", "expectedTool": "get_dashboard_overview", "expectedWidget": "ui://stockroom/kpi-dashboard.html" },
+  { "id": 4, "intent": "Monthly chart", "prompt": "Chart our monthly sales revenue for 2026.", "expectedTool": "get_sales_summary", "expectedWidget": "ui://stockroom/sales-chart.html" },
+  { "id": 5, "intent": "Product revenue chart", "prompt": "Compare revenue by product in a bar chart.", "expectedTool": "get_sales_summary", "expectedWidget": "ui://stockroom/sales-chart.html" },
+  { "id": 6, "intent": "Customer revenue chart", "prompt": "Show a chart of our top customers by revenue.", "expectedTool": "get_sales_summary", "expectedWidget": "ui://stockroom/sales-chart.html" },
+  { "id": 7, "intent": "Recent orders table", "prompt": "Show me our 10 most recent orders in a table.", "expectedTool": "list_orders", "expectedWidget": "ui://stockroom/orders-table.html" },
+  { "id": 8, "intent": "Pending orders drill-down", "prompt": "List all pending orders from October 2026.", "expectedTool": "list_orders", "expectedWidget": "ui://stockroom/orders-table.html" },
+  { "id": 9, "intent": "Customer order history", "prompt": "Browse orders for customer CUST-001.", "expectedTool": "list_orders", "expectedWidget": "ui://stockroom/orders-table.html" },
+  { "id": 10, "intent": "Interactive order creation", "prompt": "I want to enter a new sales order using a form.", "expectedTool": "open_order_form", "expectedWidget": "ui://stockroom/order-form.html" },
+  { "id": 11, "intent": "Quick order form", "prompt": "Open the order entry screen.", "expectedTool": "open_order_form", "expectedWidget": "ui://stockroom/order-form.html" },
+  { "id": 12, "intent": "Year-end report task", "prompt": "Generate our 2026 year-end sales report and show me its progress.", "expectedTool": "generate_sales_report", "expectedWidget": "ui://stockroom/task-status.html" },
+  { "id": 13, "intent": "Report status monitor", "prompt": "Check the progress of my running sales report task.", "expectedTool": "get_report_status", "expectedWidget": "ui://stockroom/task-status.html" },
+  { "id": 14, "intent": "Half-year KPI summary", "prompt": "How did H1 2026 perform overall? Show revenue, order count, and top product.", "expectedTool": "get_dashboard_overview", "expectedWidget": "ui://stockroom/kpi-dashboard.html" },
+  { "id": 15, "intent": "Draft order check", "prompt": "What items are currently in my draft order?", "expectedTool": "view_draft", "expectedWidget": null },
+  { "id": 16, "intent": "Recent alerts", "prompt": "Did any sales thresholds get crossed recently?", "expectedTool": "list_recent_events", "expectedWidget": null },
+  { "id": 17, "intent": "Policy lookup", "prompt": "What discount policy applies to bulk orders?", "expectedTool": "search_sales_policy", "expectedWidget": null },
+  { "id": 18, "intent": "Product discovery", "prompt": "Find cooking oil products in our catalog.", "expectedTool": "find_products", "expectedWidget": null },
+  { "id": 19, "intent": "Destructive cancellation", "prompt": "Cancel order ORD-12345678.", "expectedTool": "cancel_order", "expectedWidget": null },
+  { "id": 20, "intent": "Monthly sales review skill", "prompt": "Run our monthly sales review: KPI overview, monthly chart, and recent orders.", "expectedTool": "get_dashboard_overview", "expectedWidget": "ui://stockroom/kpi-dashboard.html" }
+]

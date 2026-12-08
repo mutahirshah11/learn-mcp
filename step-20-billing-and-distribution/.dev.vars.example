@@ -1,0 +1,12 @@
+# Copy this file to .dev.vars for local development. Never commit .dev.vars.
+BETTER_AUTH_SECRET=replace-with-32-byte-random-secret
+CONFIRMATION_SECRET=replace-with-32-byte-hmac-secret
+DATABASE_URL=postgresql://neondb_owner:password@ep-shared.region.aws.neon.tech/neondb?sslmode=require
+ENTERPRISE_DATABASE_URL=postgresql://neondb_owner:password@ep-shared.region.aws.neon.tech/stockroom_enterprise?sslmode=require
+CONNECTOR_DATABASE_URL=postgresql://stockroom_connector:password@ep-shared.region.aws.neon.tech/neondb?sslmode=require
+
+# Stripe TEST-MODE ONLY secrets (never use sk_live_ keys in this bootcamp!)
+STRIPE_SECRET_KEY=sk_test_replace_me
+STRIPE_WEBHOOK_SECRET=whsec_replace_me
+STRIPE_PRICE_PRO=price_test_pro_replace_me
+STRIPE_PRICE_TEAM=price_test_team_replace_me
