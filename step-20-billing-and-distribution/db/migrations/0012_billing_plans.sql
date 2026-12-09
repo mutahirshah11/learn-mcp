@@ -45,22 +45,22 @@ ALTER TABLE public.company_subscriptions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.company_subscriptions FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS company_subscriptions_tenant_isolation ON public.company_subscriptions;
 CREATE POLICY company_subscriptions_tenant_isolation ON public.company_subscriptions
-  USING (org_id = current_setting('app.current_org_id', true))
-  WITH CHECK (org_id = current_setting('app.current_org_id', true));
+  USING (org_id = NULLIF(current_setting('app.tenant_id', true), ''))
+  WITH CHECK (org_id = NULLIF(current_setting('app.tenant_id', true), ''));
 
 ALTER TABLE public.stripe_checkout_sessions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.stripe_checkout_sessions FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS stripe_checkout_sessions_tenant_isolation ON public.stripe_checkout_sessions;
 CREATE POLICY stripe_checkout_sessions_tenant_isolation ON public.stripe_checkout_sessions
-  USING (org_id = current_setting('app.current_org_id', true))
-  WITH CHECK (org_id = current_setting('app.current_org_id', true));
+  USING (org_id = NULLIF(current_setting('app.tenant_id', true), ''))
+  WITH CHECK (org_id = NULLIF(current_setting('app.tenant_id', true), ''));
 
 ALTER TABLE public.stripe_processed_events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.stripe_processed_events FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS stripe_processed_events_tenant_isolation ON public.stripe_processed_events;
 CREATE POLICY stripe_processed_events_tenant_isolation ON public.stripe_processed_events
-  USING (org_id = current_setting('app.current_org_id', true))
-  WITH CHECK (org_id = current_setting('app.current_org_id', true));
+  USING (org_id = NULLIF(current_setting('app.tenant_id', true), ''))
+  WITH CHECK (org_id = NULLIF(current_setting('app.tenant_id', true), ''));
 
 -- Narrow SECURITY DEFINER lookup for unauthenticated Stripe webhooks:
 -- returns ONLY the org_id and target_plan_id recorded server-side when the Checkout session was created.

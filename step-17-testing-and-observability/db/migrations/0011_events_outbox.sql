@@ -23,8 +23,8 @@ ALTER TABLE public.event_outbox FORCE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS event_outbox_tenant_isolation ON public.event_outbox;
 CREATE POLICY event_outbox_tenant_isolation ON public.event_outbox
-  USING (org_id = current_setting('app.current_org_id', true))
-  WITH CHECK (org_id = current_setting('app.current_org_id', true));
+  USING (org_id = NULLIF(current_setting('app.tenant_id', true), ''))
+  WITH CHECK (org_id = NULLIF(current_setting('app.tenant_id', true), ''));
 
 DO $$
 BEGIN
