@@ -16,3 +16,8 @@ Upgraded Stockroom's MCP server to a full multi-tenant architecture serving both
 
 - `npm run typecheck` and `npm test` pass cleanly.
 - Screenshots (`claude.png`, `chatgpt.png`): *(To be added after testing two companies in Claude and ChatGPT)*
+
+## Reflection
+- **What I learned:** Resolving `TenantContext` once per request from the verified token + live D1 membership check lets removed or demoted staff lose access on their very next tool call.
+- **What was hard and how I got past it:** Keeping tools completely unaware of whether a company runs on shared RLS tables or a dedicated enterprise database; centralizing routing in `forTenant()` and tenant key helpers in `src/tenant.ts` kept boundaries clean.
+- **What I will learn next on my own:** Adding tenant-scoped semantic search with `pgvector` and Workers AI `bge-m3` embeddings in Step 08.

@@ -20,3 +20,8 @@ Added three portable, self-contained **React MCP Apps widgets** built strictly w
 
 - `npm run build:widgets`, `npm run typecheck`, and `npm test` pass cleanly.
 - Screenshots (`claude.png`, `chatgpt.png`): *(To be added after rendering widgets in Claude and ChatGPT)*
+
+## Reflection
+- **What I learned:** How `@modelcontextprotocol/ext-apps` links tools to self-contained `ui://` React bundles that render natively in both Claude and ChatGPT with light/dark host theming.
+- **What was hard and how I got past it:** Bundling zero-external-dependency React widgets cleanly into Worker-served HTML; writing `scripts/build-widgets.mjs` with esbuild made builds fast and deterministic.
+- **What I will learn next on my own:** Packaging shared and per-company playbooks with the Skills over MCP extension in Step 10.

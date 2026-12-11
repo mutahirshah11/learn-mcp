@@ -43,3 +43,8 @@ npm run deploy
 - **Claude (`claude.ai` / Claude Desktop):** Connect `https://learn-mcp-step-03.mutahirhps.workers.dev/mcp`. Create a note via chat, then use the `+` / attachment picker to attach a `note://<id>` resource and pick the `summarize_notes` prompt (optionally with `tag: pricing`).
 - **ChatGPT (custom MCP server):** Connect the same `/mcp` URL (Auth: None). ChatGPT currently focuses primarily on MCP tools (resources/prompts UI support is still rolling out); verify `create_note` / `list_notes` in ChatGPT and use the MCP Inspector below to verify `resources/list`, `resources/read`, and `prompts/get`.
 - **MCP Inspector:** Run `npx @modelcontextprotocol/inspector`, connect over Streamable HTTP to `https://learn-mcp-step-03.mutahirhps.workers.dev/mcp`, and inspect the **Tools**, **Resources**, and **Prompts** tabs.
+
+## Reflection
+- **What I learned:** When to expose data as an MCP Resource (passive context) versus a Tool (active action), and how MCP Prompts package repeatable business workflows.
+- **What was hard and how I got past it:** Verifying how Claude and ChatGPT surface resources and prompts differently; testing both clients side by side clarified the UX differences.
+- **What I will learn next on my own:** Securing `/mcp` with OAuth 2.1, Better Auth, D1, and company roles in Step 04.

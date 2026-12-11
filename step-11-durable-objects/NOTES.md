@@ -24,3 +24,8 @@ https://learn-mcp-step-11.mutahirhps.workers.dev/mcp
 - **Exact Per-User Write Rate Limit:** `enforceWriteRateLimit` checks a sliding 60-second window (max 20 write-tool calls/minute/user) inside `UserState` before any write tool executes. Exceeding the limit returns a clear, recoverable `isError: true` response (`status: 429`) with `retryAfterSeconds` and `resetAt`.
 - **24-Hour Stale Draft Alarm:** `addToDraft` schedules a DO alarm 24 hours ahead. When no requests arrive, the Durable Object hibernates/evicts from memory with zero idle compute; Cloudflare wakes it when the alarm fires to delete the stale draft.
 - **Cloudflare Dashboard:** Workers & Pages -> `learn-mcp-step-11` -> **Bindings** / **Durable Objects** -> `UserState` to inspect active objects, storage, and alarm metrics.
+
+## Reflection
+- **What I learned:** SQLite-backed Durable Objects named via `org:<orgId>:user:<userId>` provide strongly consistent per-user state, automatic 24h draft expiry via alarms, and exact sliding-window rate limiting.
+- **What was hard and how I got past it:** Preventing users from passing arbitrary IDs to reach another user's DO; deriving the DO name strictly from verified `TenantContext` eliminated the entire attack class.
+- **What I will learn next on my own:** Offloading bulk CSV order imports to asynchronous Cloudflare Queues with runtime authority re-checks in Step 12.

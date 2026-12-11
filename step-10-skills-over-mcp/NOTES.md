@@ -22,3 +22,8 @@ Added the **Skills over MCP** extension (`io.modelcontextprotocol/skills`) to St
 
 - **Defence video link:** *(To be added by learner before tagging `step-10-done`)*
 - **Screenshots (`claude.png`, `chatgpt.png`):** *(To be added after testing `monthly-sales-review` and `company-playbook` in Claude and ChatGPT)*
+
+## Reflection
+- **What I learned:** How `io.modelcontextprotocol/skills` separates a public shared playbook from a private per-company playbook (`cacheScope: "private"`) stored in Neon.
+- **What was hard and how I got past it:** Supporting clients that don't natively call `skills/list` yet; exposing the same skills as standard MCP resources ensured full portability across Claude and ChatGPT.
+- **What I will learn next on my own:** Managing strongly consistent per-user draft orders and exact write rate limits with Durable Objects in Step 11.

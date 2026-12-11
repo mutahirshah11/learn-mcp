@@ -32,3 +32,8 @@ Added tenant-scoped semantic search directly inside Neon Postgres with **pgvecto
 
 - **Defence video link:** *(To be added by learner before tagging `step-08-done`)*
 - **Screenshots (`claude.png`, `chatgpt.png`):** *(To be added after testing cited answer + abstention in Claude and ChatGPT)*
+
+## Reflection
+- **What I learned:** Storing 1,024-dimensional `bge-m3` embeddings directly in Neon `pgvector` under the same Forced RLS guarantees semantic search never leaks another company's policies.
+- **What was hard and how I got past it:** Tuning similarity thresholds so policy queries either cite an exact passage or honestly abstain instead of hallucinating; building a 12-question retrieval eval set locked in 100% accuracy.
+- **What I will learn next on my own:** Rendering interactive React widgets directly inside Claude and ChatGPT with MCP Apps in Step 09.

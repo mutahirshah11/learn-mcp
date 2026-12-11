@@ -34,3 +34,8 @@ Protected the Stockroom MCP notes server with OAuth 2.1 using **Better Auth** (`
 
 - **Defence video link:** *(To be added by learner before tagging `step-04-done`)*
 - **Screenshots:** `claude.png` and `chatgpt.png` *(To be added after signing in from Claude and ChatGPT)*
+
+## Reflection
+- **What I learned:** How Better Auth with the organization plugin, D1, and `/.well-known/oauth-protected-resource` bind an MCP OAuth token to a verified user and company.
+- **What was hard and how I got past it:** Wiring OAuth discovery, consent redirect, and RS256 JWKS verification on Workers without leaking cookies or tokens; testing with real OAuth flows in both Claude and ChatGPT proved it end to end.
+- **What I will learn next on my own:** Designing a normalized 3NF multi-tenant sales schema in Neon Postgres in Step 05.

@@ -90,3 +90,8 @@ erDiagram
 - Apply Neon migrations on branch `step-05`: `npm run db:migrate`
 - Copy demo data into your signed-in company: `npm run db:seed -- <your-org-id>`
 - Screenshots committed: `claude.png`, `claude-2.png`, `chatgpt.png`, `chatgpt-2.png`, `chatgpt-3.png`, `chatgpt-4.png` (verified live in Claude and ChatGPT against Neon branch `step-05`)
+
+## Reflection
+- **What I learned:** Why normalizing flat spreadsheets through 1NF, 2NF, and 3NF with composite `(org_id, ...)` keys eliminates update/insert/delete anomalies for multi-tenant SaaS.
+- **What was hard and how I got past it:** Keeping every analytical query strictly parameterized and read-only while proving the flat-vs-3NF anomaly differences; fixed allow-listed SQL queries solved both cleanly.
+- **What I will learn next on my own:** Enforcing Forced Row-Level Security, Hyperdrive pooling, cursor pagination, and transactional writes in Step 06.
