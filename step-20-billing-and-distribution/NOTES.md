@@ -19,14 +19,10 @@ Stripe Webhook URL: https://learn-mcp-step-20.mutahirhps.workers.dev/api/stripe/
 - **All 6 Billing Attack Tests (`test/billing.test.ts`)**: non-admin upgrade refused (403), cross-company metadata spoofing blocked, duplicate event idempotent, out-of-order older event ignored, 20 concurrent calls capped atomically, and mid-run cancellation halts background work.
 - **Directory Package (`DISTRIBUTION.md`)**: Claude Connectors Directory + ChatGPT Plugin Directory checklists, Privacy Policy & Terms drafts, and reviewer test account plan.
 
-## Pending Manual Steps (Requires Your Stripe Test-Mode Account)
-1. In your free Stripe account (**Test mode**), create two recurring prices (`Pro Growth $29/mo`, `Team Scale $99/mo`) and a webhook pointing to `https://learn-mcp-step-20.mutahirhps.workers.dev/api/stripe/webhook` for `checkout.session.completed` and `customer.subscription.deleted`.
-2. Upload the 4 test-mode secrets to `learn-mcp-step-20`:
-   - `npx wrangler secret put STRIPE_SECRET_KEY` (`sk_test_...`)
-   - `npx wrangler secret put STRIPE_WEBHOOK_SECRET` (`whsec_...`)
-   - `npx wrangler secret put STRIPE_PRICE_PRO` (`price_...`)
-   - `npx wrangler secret put STRIPE_PRICE_TEAM` (`price_...`)
-3. Run a test-mode upgrade, verify `get_my_plan` in Claude & ChatGPT, and capture `claude.png` + `chatgpt.png`.
+## Live Stripe Test-Mode Verification (Completed)
+- Created Stripe test-mode recurring prices (`price_1UlFxSDHfpD7HUdIdL0Vdm3H` Pro Growth $29/mo, `price_1UlFxTDHfpD7HUdI2xJnO8sQ` Team Scale $99/mo) and registered signed webhook `we_1UlFxTDHfpD7HUdIUNuLMFY5` → `https://learn-mcp-step-20.mutahirhps.workers.dev/api/stripe/webhook`.
+- Verified `get_my_plan` before upgrade (`Free Starter`, 0/100 calls) in both Claude and ChatGPT (`claude-before-upgrade.png`, `chatgpt-before-upgrade.png`).
+- Triggered `upgrade_plan(targetPlan="pro")` → opened real Stripe Test-Mode Checkout outside chat → completed test card payment (`4242...`) → Stripe delivered signed `checkout.session.completed` webhook → `get_my_plan` confirmed **Pro Growth (5,000 monthly calls)** live in both Claude (`claude.png`) and ChatGPT (`chatgpt.png`).
 
 ## Reflection
 - **What I learned:** Billing security in MCP servers means the server owns plan checks, session-to-company binding, idempotency, and monotonic event ordering — never trusting the model, widget, or Stripe metadata.
