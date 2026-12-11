@@ -36,3 +36,8 @@ npm run deploy
 3. `Get the full details of that Karachi Foods note.` (should call `get_note` with the exact note ID)
 4. `Try to fetch note note_99999999 and tell me what happened.` (should call `get_note`, receive a recoverable error, and explain / fall back to `list_notes`)
 5. `Delete that test Karachi Foods note now.` (should ask for confirmation because of `destructiveHint: true`, then call `delete_note`)
+
+## Reflection
+- **What I learned:** Tool descriptions, annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`), and structured Zod 4 schemas directly determine whether Claude and ChatGPT choose the right tool.
+- **What was hard and how I got past it:** Avoiding Worker in-memory state between requests; moving notes into Workers KV made the server truly stateless and reliable across requests.
+- **What I will learn next on my own:** Exposing read-only context through MCP Resources and reusable workflows through MCP Prompts in Step 03.

@@ -40,3 +40,8 @@ Hyperdrive's query cache keys responses by SQL text and parameters — it does *
 
 - Neon branch `step-06` created from `step-05`, migration `0005_rls_and_roles.sql` applied, live RLS verified via `npm run db:verify-rls` (`PASS: Fail-closed` + `PASS: Cross-tenant read & write isolation`), and Hyperdrive `stockroom-step-06` (`614c0611152d46e2b6654163877ca1ee`, `--caching-disabled=true`) bound (`viaHyperdrive: true`).
 - Screenshots committed: `claude.png`, `claude-2.png`, `claude-3.png`, `chatgpt.png`, `chatgpt-2.png`, `chatgpt-3.png`, `chatgpt-4.png` (showing cursor pagination, monthly sales summary, and transactional order creation in Claude and ChatGPT).
+
+## Reflection
+- **What I learned:** Defense in depth with a least-privilege `stockroom_connector` role (`NOBYPASSRLS`), `FORCE ROW LEVEL SECURITY`, and per-transaction `set_config('app.tenant_id', ...)`.
+- **What was hard and how I got past it:** Making sure missing IDs and another company's IDs return identical not-found errors so callers cannot probe tenant data; adding RLS matrix tests verified fail-closed isolation.
+- **What I will learn next on my own:** Supporting both shared-tier and enterprise-dedicated Neon databases behind a single tenant router in Step 07.

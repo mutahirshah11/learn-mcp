@@ -37,3 +37,8 @@ npm run deploy
 
 ## Concurrency Proof
 `test/mcp.test.ts` fires 20 concurrent `tools/call` requests to `greet` with distinct names (`Rep-1` through `Rep-20`) and verifies every response returns its own exact name. If `McpServer` were instantiated once at module scope instead of inside the factory, concurrent requests would collide on shared transport/request state and fail or leak data between callers.
+
+## Reflection
+- **What I learned:** How Cloudflare Workers serves a stateless remote MCP server over Streamable HTTP at `/mcp` using `createMcpHandler` and MCP SDK v2.
+- **What was hard and how I got past it:** Getting TypeScript 7 (`noEmit`) and `wrangler types` aligned with MCP SDK v2 imports; checking the exact peer dependency version in `agents` resolved it cleanly.
+- **What I will learn next on my own:** Designing clean, Zod-validated tools backed by Cloudflare Workers KV in Step 02.
