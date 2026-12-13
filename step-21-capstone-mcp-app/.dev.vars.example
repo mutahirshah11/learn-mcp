@@ -1,0 +1,9 @@
+# Stockroom Inventory — Capstone (Step 21)
+# Copy to .dev.vars for local development. Never commit .dev.vars.
+
+BETTER_AUTH_SECRET=replace-with-random-32-char-secret
+CONFIRMATION_SECRET=replace-with-random-32-char-hmac-secret
+
+# Neon Postgres connection string for the dedicated stockroom_inventory database
+DATABASE_URL=postgresql://user:password@ep-xxx-pooler.region.aws.neon.tech/stockroom_inventory?sslmode=require
+CONNECTOR_DATABASE_URL=postgresql://user:password@ep-xxx-pooler.region.aws.neon.tech/stockroom_inventory?sslmode=require
