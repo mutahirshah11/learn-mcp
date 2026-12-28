@@ -19,7 +19,7 @@ Executed a live one-step rollback on `learn-mcp-step-18`:
 - Then restored `0fc3fdaf-1a83-43fa-abd8-ef1279bc731f` (with all 4 secrets active) as the live production version.
 
 ## Project Defence Video
-- Pending recording (Milestone / Step 18).
+- **Defence video link:** https://drive.google.com/file/d/1Anwyxatz4mobvgWXhFsFEp54JyINvw7V/view?usp=drive_link
 
 ## Reflection
 - **What I learned:** Separating staging and production bindings, gating releases behind automated tests + evals + manual approval, and rehearsing a real `wrangler rollback` turn a working prototype into a reliable client service.
