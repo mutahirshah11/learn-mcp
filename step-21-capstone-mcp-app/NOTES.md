@@ -95,9 +95,9 @@ flowchart TD
 
 ---
 
-## 8. Video Links (To Be Recorded Before Tagging `step-21-done`)
-- **3-minute client demo video:** _Pending recording_
-- **Project defence video (≤10 minutes):** _Pending recording_
+## 8. Video Links
+- **3-minute client demo video:** https://drive.google.com/file/d/1u9deXM1khyMgIijnjyP0ug40EjXbk-JU/view?usp=sharing
+- **Project defence video (≤10 minutes):** https://drive.google.com/file/d/1_JNUO9jalcQ2uXe6o0kqGq3wF1OwgA3l/view?usp=drive_link
 
 ---
 
