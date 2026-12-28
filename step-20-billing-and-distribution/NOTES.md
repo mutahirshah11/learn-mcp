@@ -1,4 +1,4 @@
-Live MCP URL: https://learn-mcp-step-20.mutahirhps.workers.dev/mcp
+https://learn-mcp-step-20.mutahirhps.workers.dev/mcp
 Stripe Webhook URL: https://learn-mcp-step-20.mutahirhps.workers.dev/api/stripe/webhook
 
 # Step 20: Billing and Distribution

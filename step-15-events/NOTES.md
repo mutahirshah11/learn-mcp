@@ -1,4 +1,4 @@
-Live MCP URL: https://learn-mcp-step-15.mutahirhps.workers.dev/mcp
+https://learn-mcp-step-15.mutahirhps.workers.dev/mcp
 
 # Step 15: Events (`io.modelcontextprotocol/events`)
 

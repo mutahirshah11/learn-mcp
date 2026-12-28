@@ -1,4 +1,4 @@
-Live MCP URL (Production): https://learn-mcp-step-18.mutahirhps.workers.dev/mcp
+https://learn-mcp-step-18.mutahirhps.workers.dev/mcp
 Staging MCP URL: https://learn-mcp-step-18-staging.mutahirhps.workers.dev/mcp
 
 # Step 18: Deploying and Testing on claude.ai, Claude Desktop and ChatGPT

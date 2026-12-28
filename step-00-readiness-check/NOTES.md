@@ -23,3 +23,8 @@
 | 5. SQL basics | Yes | None needed (comfortable with `SELECT`, `JOIN`, `WHERE`, `GROUP BY`, primary/foreign keys) |
 | 6. Keeping secrets safe | Yes | None needed (verified `.gitignore` ignores `.dev.vars`; local `.dev.vars`, prod `wrangler secret put`, rotate immediately if leaked) |
 | 7. Working with Claude in a Claude project | Yes | None needed (human-in-the-loop workflow: review plans/diffs, AI never commits/pushes, skills verified) |
+
+## Reflection
+- **What I learned:** How the human-in-the-loop Panaversity AI Method keeps secrets out of Git, scopes agent permissions, and uses Anthropic's MCP skills intentionally before writing any server code.
+- **What was hard and how I got past it:** Verifying how Windows PowerShell handles session environment variables and `.gitignore` rules for `.dev.vars` before touching real credentials; testing each of the seven readiness checks gave me a clean baseline.
+- **What I will learn next on my own:** Deploying my first stateless remote MCP server on Cloudflare Workers using Streamable HTTP in Step 01.

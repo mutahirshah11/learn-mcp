@@ -1,4 +1,4 @@
-Live MCP URL: https://learn-mcp-step-19.mutahirhps.workers.dev/mcp
+https://learn-mcp-step-19.mutahirhps.workers.dev/mcp
 
 # Step 19: Generative UI — An Intent-Driven Sales Dashboard
 
