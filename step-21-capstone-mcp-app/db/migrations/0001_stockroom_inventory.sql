@@ -150,5 +150,9 @@ BEGIN
       tbl,
       tbl
     );
+    EXECUTE format('REVOKE TRUNCATE ON TABLE %I FROM PUBLIC', tbl);
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'stockroom_connector') THEN
+      EXECUTE format('REVOKE TRUNCATE ON TABLE %I FROM stockroom_connector', tbl);
+    END IF;
   END LOOP;
 END $$;

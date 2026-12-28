@@ -29,6 +29,18 @@ export interface ProductStockRow {
   notes: string;
 }
 
+export interface StockMovementRow {
+  id: string;
+  sku: string;
+  productName: string;
+  movementType: "receipt" | "issue" | "adjustment" | "return";
+  quantityDelta: number;
+  referenceId: string;
+  reason: string;
+  recordedBy: string;
+  createdAt: string;
+}
+
 export interface PurchaseOrderLine {
   productId: string;
   sku: string;
@@ -252,6 +264,70 @@ export async function getProductBySku(
     leadTimeDays: Number(r.lead_time_days),
     notes: r.notes,
   };
+}
+
+export async function listStockMovements(
+  workerEnv: Env,
+  ctx: TenantContext,
+  input: {
+    sku?: string;
+    movementType?: "receipt" | "issue" | "adjustment" | "return";
+    limit?: number;
+  } = {},
+): Promise<StockMovementRow[]> {
+  const limit = Math.min(Math.max(input.limit ?? 25, 1), 100);
+  const rows = await forTenant(workerEnv, ctx, async (query) => {
+    const conditions: string[] = [];
+    const params: unknown[] = [];
+
+    if (input.sku) {
+      params.push(input.sku.trim());
+      conditions.push(`UPPER(p.sku) = UPPER($${params.length})`);
+    }
+    if (input.movementType) {
+      params.push(input.movementType);
+      conditions.push(`m.movement_type = $${params.length}`);
+    }
+
+    params.push(limit);
+    const whereClause =
+      conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+
+    return query<{
+      id: string;
+      sku: string;
+      product_name: string;
+      movement_type: "receipt" | "issue" | "adjustment" | "return";
+      quantity_delta: number;
+      reference_id: string;
+      reason: string;
+      recorded_by: string;
+      created_at: string;
+    }>(
+      `SELECT m.id, p.sku, p.name AS product_name, m.movement_type,
+              m.quantity_delta, m.reference_id, m.reason, m.recorded_by,
+              m.created_at::text
+       FROM stock_movements m
+       JOIN products p
+         ON p.organization_id = m.organization_id AND p.id = m.product_id
+       ${whereClause}
+       ORDER BY m.created_at DESC, m.id DESC
+       LIMIT $${params.length}`,
+      params,
+    );
+  });
+
+  return rows.map((r) => ({
+    id: r.id,
+    sku: r.sku,
+    productName: r.product_name,
+    movementType: r.movement_type,
+    quantityDelta: Number(r.quantity_delta),
+    referenceId: r.reference_id,
+    reason: r.reason,
+    recordedBy: r.recorded_by,
+    createdAt: r.created_at,
+  }));
 }
 
 export async function recordStockMovement(
@@ -766,7 +842,9 @@ export async function receiveDelivery(
        FROM purchase_order_items poi
        JOIN products p
          ON p.organization_id = poi.organization_id AND p.id = poi.product_id
-       WHERE poi.po_id = $1`,
+       WHERE poi.po_id = $1
+       ORDER BY poi.product_id ASC
+       FOR UPDATE OF p`,
       [po.id],
     );
 

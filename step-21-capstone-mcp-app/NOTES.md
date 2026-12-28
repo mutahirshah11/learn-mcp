@@ -1,5 +1,5 @@
-Live MCP URL (Production): `https://learn-mcp-step-21.mutahirhps.workers.dev/mcp`  
-Staging MCP URL: `https://learn-mcp-step-21-staging.mutahirhps.workers.dev/mcp`
+https://learn-mcp-step-21.mutahirhps.workers.dev/mcp
+Staging MCP URL: https://learn-mcp-step-21-staging.mutahirhps.workers.dev/mcp
 
 # Step 21 Capstone: Stockroom Inventory — Architecture, Decisions & Handover
 
@@ -27,8 +27,8 @@ flowchart TD
 ## 3. Core Requirements & Chosen Extras (Judgment & Cost Analysis)
 
 ### Core Rows (All Implemented)
-- **Remote MCP server & tool design:** Stateless `createMcpHandler` + MCP SDK v2 (`@modelcontextprotocol/server`), 22 typed Zod 4 tools with annotations and recoverable errors.
-- **Sign-in & many companies:** Better Auth OAuth + CIMD + organization plugin on D1, live role re-check on every request.
+- **Remote MCP server & tool design:** Stateless `createMcpHandler` + MCP SDK v2 (`@modelcontextprotocol/server`), 23 typed Zod 4 tools (including `list_stock_movements` audit trail showing `recordedBy` for every stock change, plus `FOR UPDATE` row locks on `products` and `purchase_orders`) with annotations and recoverable errors.
+- **Sign-in & many companies:** Better Auth OAuth + CIMD + organization plugin on D1, live role re-check on every request. *(Free-plan D1 quota note per `docs/costs-and-cleanup.md`: Cloudflare Workers Free caps accounts at 10 D1 databases, reached at Step 13 while keeping earlier steps live for grading; Stockroom Inventory isolates all business data in a dedicated `stockroom_inventory` Neon database under Forced RLS, separate production and staging KV namespaces `f4b4183f...` / `59808f57...`, and `org:<orgId>:user:<userId>` Durable Objects.)*
 - **Tenant isolation everywhere:** Shared 3NF tables with `ENABLE` + `FORCE ROW LEVEL SECURITY` bound to `app.tenant_id`, composite foreign keys `(organization_id, id)`, tenant-scoped KV keys and DO names, and live cross-tenant verification (`scripts/verify-rls-live.mjs`) across 2 seeded companies (`org_7e6d8b8779bc` & `org_beta_distributors`).
 - **3NF Business data:** `suppliers`, `products`, `stock_movements`, `purchase_orders`, `purchase_order_items` in a dedicated `stockroom_inventory` Neon database.
 - **Screens in chat (Generative UI):** 4 self-contained React widgets (`StockTable`, `ReorderForm`, `PurchaseOrderCard`, `InventoryKpiDashboard`) using `@modelcontextprotocol/ext-apps` (light & dark themes).
