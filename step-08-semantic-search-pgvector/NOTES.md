@@ -30,8 +30,8 @@ Added tenant-scoped semantic search directly inside Neon Postgres with **pgvecto
 
 ## Milestone 2 Project Defence
 
-- **Defence video link:** *(To be added by learner before tagging `step-08-done`)*
-- **Screenshots (`claude.png`, `chatgpt.png`):** *(To be added after testing cited answer + abstention in Claude and ChatGPT)*
+- **Defence video link:** https://drive.google.com/file/d/1rrJp_hM8jR7JQB0iw9XFri1H8fc3ZIw5/view?usp=drive_link
+- **Screenshots:** `claude.png`, `chatgpt.png`, and `chatgpt-2.png`
 
 ## Reflection
 - **What I learned:** Storing 1,024-dimensional `bge-m3` embeddings directly in Neon `pgvector` under the same Forced RLS guarantees semantic search never leaks another company's policies.
