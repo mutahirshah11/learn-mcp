@@ -32,8 +32,8 @@ Protected the Stockroom MCP notes server with OAuth 2.1 using **Better Auth** (`
 
 ## Milestone 1 Project Defence
 
-- **Defence video link:** *(To be added by learner before tagging `step-04-done`)*
-- **Screenshots:** `claude.png` and `chatgpt.png` *(To be added after signing in from Claude and ChatGPT)*
+- **Defence video link:** https://drive.google.com/file/d/1nEjk_u3vislGUXRZgX8RTO_qJxWnIG2X/view
+- **Screenshots:** `claude.png` and `chatgpt.png`
 
 ## Reflection
 - **What I learned:** How Better Auth with the organization plugin, D1, and `/.well-known/oauth-protected-resource` bind an MCP OAuth token to a verified user and company.
