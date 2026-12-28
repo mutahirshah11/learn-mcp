@@ -20,8 +20,8 @@ Added the **Skills over MCP** extension (`io.modelcontextprotocol/skills`) to St
 
 ## Milestone 3 Project Defence
 
-- **Defence video link:** *(To be added by learner before tagging `step-10-done`)*
-- **Screenshots (`claude.png`, `chatgpt.png`):** *(To be added after testing `monthly-sales-review` and `company-playbook` in Claude and ChatGPT)*
+- **Defence video link:** https://drive.google.com/file/d/1D1864jSwMgstGxfiOmbmz1lnbXMVCgCl/view?usp=drive_link
+- **Screenshots:** `claude.png`, `claude-2.png`, `chatgpt.png`, `chatgpt-2.png`, `chatgpt-3.png`, `chatgpt-4.png`, `chatgpt-5.png`
 
 ## Reflection
 - **What I learned:** How `io.modelcontextprotocol/skills` separates a public shared playbook from a private per-company playbook (`cacheScope: "private"`) stored in Neon.
