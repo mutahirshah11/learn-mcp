@@ -23,7 +23,7 @@ Live MCP URL: https://learn-mcp-step-15.mutahirhps.workers.dev/mcp
 - **ChatGPT (Plugins / Custom MCP):** Webhook-only / rolling out — `subscribe_events` and `list_recent_events` fallback tools work end to end.
 
 ## Project Defence Video
-- Pending recording (Milestone 4 / Step 15).
+- **Defence video link:** https://drive.google.com/file/d/1VuqFZlI13wxiFobHXaQsCeEAw-ixcOEe/view?usp=drive_link
 
 ## Reflection
 - **What I learned:** The transactional outbox pattern plus a dedicated Queue and per-company Durable Object cleanly decouples domain writes from event delivery while guaranteeing idempotent, tenant-isolated fan-out.
